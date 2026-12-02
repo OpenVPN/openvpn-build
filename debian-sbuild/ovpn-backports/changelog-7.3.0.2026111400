@@ -1,0 +1,5 @@
+ovpn-backports (7.3.0.2026111400-debian0) stable; urgency=medium
+
+  * Generated sources for ovpn-net-next/main-7.3.0-rc2-2026111400 (GitHub Actions, 9e11137)
+
+ -- Frank Lichtenheld <frank.lichtenheld@openvpn.net>  Sat, 14 Nov 2026 09:06:41 +0000
