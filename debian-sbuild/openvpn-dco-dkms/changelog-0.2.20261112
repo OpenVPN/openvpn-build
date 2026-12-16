@@ -1,0 +1,13 @@
+openvpn-dco-dkms (0.2.20261112-debian0) stable; urgency=medium
+
+  * ovpn-dco: compat: handle RHEL 10.3 newlink signature (Ralf Lici, 836162b)
+  * ovpn-dco: udp: float peers only after authentication (Ralf Lici, 409df17)
+  * ovpn-dco: detect timer_container_of availability directly (Ralf Lici, 88968ed)
+  * ci: add Ubuntu 26.04 cloud kernel coverage (Ralf Lici, f3822d3)
+  * ovpn-dco: compat: handle Ubuntu kernel flavor API backports (Ralf Lici, b7f8b2e)
+  * ovpn-dco: compat hack for 6.18.40 about tcp_recvmsg changing signature (Antonio Quartulli, f4bd9a6)
+  * ci: add manual arm64 build coverage (Ralf Lici, c8d3e00)
+  * ci: stop passing ci-repository to kmod-ci (Ralf Lici, 374ee66)
+  * ci: add virtme-ng build matrix (Ralf Lici, a64efe7)
+
+ -- Frank Lichtenheld <frank.lichtenheld@openvpn.net>  Thu, 12 Nov 2026 21:27:40 +0100

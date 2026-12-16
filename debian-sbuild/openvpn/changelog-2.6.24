@@ -1,0 +1,15 @@
+openvpn (2.6.24-debian0) stable; urgency=medium
+
+  * OpenVPN Release 2.6.24 (Gert Doering, b2272dc9)
+  * Backport extra_certs_file bugfix + MS bool workaround to 2.6 (Gert Doering, d242e41a)
+  * openssl_compat: Add X509_get0_serialNumber for OpenSSL 1.0.2 (Frank Lichtenheld, 2817aa9a)
+  * forward: drop datagrams from an unspecified source address (Razvan Cojocaru, 8810a9d3)
+  * Add cast to BN_num_bytes return value for AWS-LC (Max Fillinger, f72eb19b)
+  * Reject certificates with too large serial numbers (Max Fillinger, a3841154)
+  * socket: check the address family in addrlist_match() (Razvan Cojocaru, 3256f391)
+  * CONTRIBUTING: add Gerrit option + links (chesain, 34b4d050)
+  * tls_crypt: append cipher final output at buffer end (Razvan Cojocaru, c719e20e)
+  * Check for null-bytes in certificate subjects (Max Fillinger, e47a507c)
+  * automake: Add build-tests recursive target (Frank Lichtenheld, 339f95a9)
+
+ -- Frank Lichtenheld <frank.lichtenheld@openvpn.net>  Tue, 15 Dec 2026 17:15:16 +0100
