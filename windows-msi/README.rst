@@ -8,12 +8,13 @@ Requirements for building MSI packages
 --------------------------------------
 
 1. `WiX Toolset`_ - tested with 3.14.1
-2. ``unzip.exe`` - tested with UnZip 6.00 of 20 April 2009, by Info-ZIP
+2. ``%SystemRoot%\System32\tar.exe`` (bsdtar, part of Windows 10 1803 and
+   later) - used to extract ``.zip`` files
 3. GNU ``tar.exe`` - tested with 1.30
 4. ``gzip.exe`` - tested with 1.9
 5. ``bzip2.exe`` - tested with 1.0.6, 6-Sept-2010
 
-Note: ``unzip.exe``, ``tar.exe``, ``gzip.exe``, and ``bzip2.exe`` must be in
+Note: ``tar.exe``, ``gzip.exe``, and ``bzip2.exe`` must be in
 ``%PATH%``.
 
 Requirements for building OpenVPN and its dependencies
