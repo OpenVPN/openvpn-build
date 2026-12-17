@@ -46,7 +46,7 @@ function Builder()
     this.wixCandleFlags = ["-nologo"];
     this.wixLightFlags = ["-nologo", "-dcl:high"];
 
-    this.unzipFlags = [];
+    this.bsdtarFlags = [];
     this.tarFlags = [];
     this.gunzipFlags = ["-d"];
     this.bunzip2Flags = ["-d"];
@@ -828,14 +828,14 @@ function ExtractBuildRule(outNames, outDir, tsName, inName, depNames)
 ExtractBuildRule.prototype.build = function (builder)
 {
     if (this.inNames[0].slice(-4).toLowerCase() == ".zip") {
-        // Unzip file.
+        // Unzip file. Use the bsdtar shipped with Windows by full path,
+        // since tar.exe in %PATH% might be GNU tar, which cannot read .zip.
         if (builder.exec(
-            "unzip.exe " +
-            builder.unzipFlags.join(" ") +
-            " -o" +
-            " -d \"" + _CMD(this.outDir) + "\"" + 
-            " \"" + _CMD(this.inNames[0]) + "\"") != 0)
-            throw new Error("Unzip returned non-zero.");
+            "\"%SystemRoot%\\System32\\tar.exe\" " +
+            builder.bsdtarFlags.join(" ") +
+            " -xf \"" + _CMD(this.inNames[0]) + "\"" +
+            " -C \"" + _CMD(this.outDir) + "\"") != 0)
+            throw new Error("bsdtar returned non-zero.");
     } else if (this.inNames[0].slice(-7).toLowerCase() == ".tar.gz" || this.inNames[0].slice(-4).toLowerCase() == ".tgz") {
         // Gunzip then untar file.
         if (builder.exec(
